@@ -17,7 +17,8 @@
   let attribution={landingPage:safeLanding(query.get('ep_landing')||location.href),referrer:safeReferrer(query.get('ep_ref')||document.referrer)};
   for(const k of campaignKeys)if(query.has(k))attribution[k]=safeText(query.get(k));
   const saved=storage.read('localStorage',consentKey);
-  let consent=!!(saved?.choice==='allow'&&Number(saved.expires)>Date.now());
+  // Analytics is on by default; it stays off only if the visitor chose 'Decline' (choice kept 180 days).
+  let consent=!(saved?.choice==='deny'&&Number(saved.expires)>Date.now());
   const hasChoice=!!(saved&&['allow','deny'].includes(saved.choice)&&Number(saved.expires)>Date.now());
   if(consent&&!campaignKeys.some(k=>query.has(k))){
     const prior=storage.read('sessionStorage',attributionKey);
@@ -70,7 +71,7 @@
     if(!configured)return;
     if(box){if(focus)box.querySelector('button')?.focus();return;}
     box=document.createElement('section');box.className='tracking-consent';box.setAttribute('aria-label','Analytics preferences');
-    box.innerHTML='<p>May we use optional analytics cookies to understand visits and measure inquiries? Your choice does not affect forms or home search. You can change it using “Analytics preferences” in the footer.</p><div><button type="button" data-consent="allow">Allow analytics</button><button type="button" data-consent="deny">Decline</button></div>';
+    box.innerHTML='<p>We use analytics cookies to understand visits and measure inquiries. Your choice doesn\'t affect forms or home search.</p><div><button type="button" data-consent="allow">OK</button><button type="button" data-consent="deny">Decline</button></div>';
     document.body.append(box);
     box.addEventListener('click',e=>{
       const button=e.target.closest('[data-consent]');if(!button)return;
