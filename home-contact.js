@@ -2,6 +2,23 @@
   const card=document.querySelector('#home-contact'), first=card?.querySelector('#home-property-start');
   if(!first)return;
   const mount=card.querySelector('#home-agent-fields'),fallback=card.querySelector('#home-agent-fallback');
+  const hero=document.querySelector('main > .platform-hero');
+  const heroWrap=hero?.querySelector(':scope > .wrap');
+  const wide=matchMedia('(min-width:1100px)');
+  if(heroWrap){
+    const anchor=document.createComment('Below-hero inquiry position');
+    card.before(anchor);
+    const position=()=>{
+      if(wide.matches){
+        heroWrap.append(card);
+        card.setAttribute('aria-labelledby','agent-form-heading');
+      }else{
+        anchor.after(card);
+        card.setAttribute('aria-labelledby','home-contact-title');
+      }
+    };
+    position();wide.addEventListener('change',position);
+  }
   first.hidden=false;fallback.hidden=true;
   first.addEventListener('submit',async e=>{
     e.preventDefault();

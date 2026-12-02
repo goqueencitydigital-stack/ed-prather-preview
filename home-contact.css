@@ -76,3 +76,40 @@
   #home-property-start small br{display:none}
   #home-property-start small br:after{content:" "}
 }
+/* Desktop hero concept. Smaller layouts retain the below-hero section. */
+@media(min-width:1100px){
+  .home .platform-hero:has(#home-contact){
+    display:grid;align-items:center;isolation:isolate;text-align:left;
+    min-height:calc(100svh - 88px);height:auto;max-height:none;padding:clamp(32px,5vh,68px) 0;color:#fff;background:#132d31;
+  }
+  .home .platform-hero:has(#home-contact)>.wrap{
+    position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(390px,.85fr);
+    grid-template-rows:auto;column-gap:clamp(36px,6.1vw,98px);
+    align-content:center;align-items:center;width:min(90%,1500px);max-width:none;padding:0;margin:0 auto;
+  }
+  .home .platform-hero:has(#home-contact):after{background:linear-gradient(90deg,rgba(8,24,29,.83) 0%,rgba(9,26,32,.68) 34%,rgba(9,27,31,.18) 68%,rgba(8,25,30,.27) 100%),linear-gradient(0deg,#101d2360,transparent 70%)}
+  .home .platform-hero:has(#home-contact) .platform-hero-image{filter:none;object-position:center 55%}
+  .home .platform-hero:has(#home-contact) .platform-hero-copy{grid-area:1/1;align-self:center;margin:0;max-width:none;color:white;text-align:left}
+  .home .platform-hero:has(#home-contact) .eyebrow{display:flex;align-items:center;gap:12px;color:#d4ede6;text-align:left;letter-spacing:.14em;font-size:12px;margin:0 0 22px}
+  .home .platform-hero:has(#home-contact) .eyebrow:before{content:"";height:2px;width:32px;background:#78d5c9}
+  .home .platform-hero:has(#home-contact) h1.conversion-headline{max-width:16ch;margin:0 0 21px;min-height:0;color:#fff;text-align:left;font-size:clamp(40px,4.35vw,76px);line-height:1.04;letter-spacing:-.028em;text-wrap:balance}
+  .home .platform-hero:has(#home-contact) p.conversion-support{color:#f3f6f5;font-weight:500;max-width:43ch;font-size:clamp(16px,1.35vw,21px);line-height:1.45;margin:0;min-height:0;text-align:left}
+  .home .platform-hero:has(#home-contact) .platform-hero-copy :is(h1,p,.eyebrow){text-shadow:none;filter:none}
+  .home .platform-hero:has(#home-contact) .platform-hero-copy .eyebrow{justify-content:flex-start;margin-inline:0;width:100%}
+  .home .platform-hero:has(#home-contact) #conversion-hero-panel{display:none}
+  .home .platform-hero #home-contact{grid-area:1/2;align-self:center;border:0;margin:0;padding:0;background:transparent;text-align:left;min-width:0}
+  #home-contact .agent-band-inner{display:block;border:0;border-radius:12px;box-shadow:0 14px 40px #071b1c42;overflow:hidden}
+  #home-contact .agent-band-heading{display:none}
+  #home-contact .agent-band-fields{padding:clamp(22px,2.1vw,36px);background:#fafbf8;border-top:4px solid #61bbb0}
+  #home-contact .agent-form-kicker{display:flex;align-items:center;gap:4px;font-size:11px;letter-spacing:.09em;color:#3c655b}
+  #home-contact .agent-form-kicker:before{content:"AGENT INQUIRY";letter-spacing:.13em;border-right:1px solid #9dbab3;padding-right:10px;margin-right:6px;color:#174e45}
+  #home-contact .agent-form-track{top:clamp(26px,2.45vw,40px);right:clamp(22px,2.1vw,36px);width:38px}
+  #home-contact h3#agent-form-heading{font-size:clamp(25px,2.1vw,36px);letter-spacing:-.04em;margin:15px 0 6px}
+  #home-contact .home-contact-intro{font-size:14px;max-width:40ch;margin-bottom:17px}
+  #home-property-start{gap:12px}
+  #home-property-start select,#home-property-start input{background:#fff;border:1px solid #aebcb6}
+  #home-property-start #home-contact-next{grid-column:1/-1;background:#175e55;min-height:46px;margin:4px 0 0;padding-inline:16px}
+  #home-property-start small{grid-column:1/-1;text-align:center;font-size:12px;color:#43594f}
+  #home-property-start small br{display:none}
+  #home-contact[data-stage=details] .agent-band-fields{max-height:min(700px,calc(100svh - 153px));overflow:auto;scrollbar-gutter:stable;scroll-padding:14px}
+}
