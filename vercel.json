@@ -691,17 +691,17 @@
     },
     {
       "source": "/about/careers/inside-sales-agent/application",
-      "destination": "/about/careers/",
+      "destination": "/careers/",
       "statusCode": 301
     },
     {
       "source": "/about/careers/inside-sales-agent/application/",
-      "destination": "/about/careers/",
+      "destination": "/careers/",
       "statusCode": 301
     },
     {
       "source": "/about/careers/inside-sales-agent/application/index.html",
-      "destination": "/about/careers/",
+      "destination": "/careers/",
       "statusCode": 301
     },
     {
@@ -721,17 +721,17 @@
     },
     {
       "source": "/about/careers/licensed-sales-associate/application",
-      "destination": "/about/careers/",
+      "destination": "/careers/",
       "statusCode": 301
     },
     {
       "source": "/about/careers/licensed-sales-associate/application/",
-      "destination": "/about/careers/",
+      "destination": "/careers/",
       "statusCode": 301
     },
     {
       "source": "/about/careers/licensed-sales-associate/application/index.html",
-      "destination": "/about/careers/",
+      "destination": "/careers/",
       "statusCode": 301
     },
     {
@@ -751,17 +751,17 @@
     },
     {
       "source": "/about/careers/transaction-coordinator/application",
-      "destination": "/about/careers/",
+      "destination": "/careers/",
       "statusCode": 301
     },
     {
       "source": "/about/careers/transaction-coordinator/application/",
-      "destination": "/about/careers/",
+      "destination": "/careers/",
       "statusCode": 301
     },
     {
       "source": "/about/careers/transaction-coordinator/application/index.html",
-      "destination": "/about/careers/",
+      "destination": "/careers/",
       "statusCode": 301
     },
     {
