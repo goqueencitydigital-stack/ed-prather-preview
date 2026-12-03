@@ -677,92 +677,92 @@
     {
       "source": "/about/careers/inside-sales-agent",
       "destination": "/about/careers/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/about/careers/inside-sales-agent/",
       "destination": "/about/careers/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/about/careers/inside-sales-agent/index.html",
       "destination": "/about/careers/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/about/careers/inside-sales-agent/application",
-      "destination": "/careers/",
-      "permanent": true
+      "destination": "/about/careers/",
+      "statusCode": 301
     },
     {
       "source": "/about/careers/inside-sales-agent/application/",
-      "destination": "/careers/",
-      "permanent": true
+      "destination": "/about/careers/",
+      "statusCode": 301
     },
     {
       "source": "/about/careers/inside-sales-agent/application/index.html",
-      "destination": "/careers/",
-      "permanent": true
+      "destination": "/about/careers/",
+      "statusCode": 301
     },
     {
       "source": "/about/careers/licensed-sales-associate",
       "destination": "/about/careers/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/about/careers/licensed-sales-associate/",
       "destination": "/about/careers/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/about/careers/licensed-sales-associate/index.html",
       "destination": "/about/careers/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/about/careers/licensed-sales-associate/application",
-      "destination": "/careers/",
-      "permanent": true
+      "destination": "/about/careers/",
+      "statusCode": 301
     },
     {
       "source": "/about/careers/licensed-sales-associate/application/",
-      "destination": "/careers/",
-      "permanent": true
+      "destination": "/about/careers/",
+      "statusCode": 301
     },
     {
       "source": "/about/careers/licensed-sales-associate/application/index.html",
-      "destination": "/careers/",
-      "permanent": true
+      "destination": "/about/careers/",
+      "statusCode": 301
     },
     {
       "source": "/about/careers/transaction-coordinator",
       "destination": "/about/careers/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/about/careers/transaction-coordinator/",
       "destination": "/about/careers/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/about/careers/transaction-coordinator/index.html",
       "destination": "/about/careers/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/about/careers/transaction-coordinator/application",
-      "destination": "/careers/",
-      "permanent": true
+      "destination": "/about/careers/",
+      "statusCode": 301
     },
     {
       "source": "/about/careers/transaction-coordinator/application/",
-      "destination": "/careers/",
-      "permanent": true
+      "destination": "/about/careers/",
+      "statusCode": 301
     },
     {
       "source": "/about/careers/transaction-coordinator/application/index.html",
-      "destination": "/careers/",
-      "permanent": true
+      "destination": "/about/careers/",
+      "statusCode": 301
     },
     {
       "source": "/buy/buyer-guide",
