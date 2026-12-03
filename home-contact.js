@@ -35,7 +35,7 @@
     fallback.hidden=false;
     const ob=new MutationObserver(()=>{if(mount.querySelector('form')){ob.disconnect();fallback.hidden=true;heading.focus();}});
     ob.observe(mount,{childList:true,subtree:true});
-    try { await import('./funnel-app.js?v=7e65b6c4185f'); }
+    try { await import('./funnel-app.js?v=ed8ebe892878'); }
     catch { ob.disconnect();fallback.hidden=false; }
   });
 })();
