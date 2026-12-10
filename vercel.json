@@ -2,6 +2,9 @@
   "buildCommand": "node .vercel-build.cjs",
   "outputDirectory": "dist",
   "trailingSlash": true,
+  "rewrites": [
+    { "source": "/client/api/portal/", "destination": "https://ed-prather-form-api.vercel.app/api/workspace" }
+  ],
   "headers": [
     {
       "source": "/thank-you/(.*)",
