@@ -3,7 +3,7 @@ const fs=require('node:fs'),path=require('node:path');
 const out='dist';
 fs.mkdirSync(out,{recursive:true});
 for(const item of fs.readdirSync('.')) {
-  if(item.startsWith('.')||['dist','vercel.json','node_modules','package.json','package-lock.json'].includes(item))continue;
+  if(item.startsWith('.')||['dist','vercel.json','node_modules','package.json','package-lock.json','middleware.js','cms-routes.json'].includes(item))continue;
   fs.cpSync(item,path.join(out,item),{recursive:true});
 }
 const configPath=path.join(out,'site-config.js');
