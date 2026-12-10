@@ -11,6 +11,12 @@ function qcdNysCheck(d, homeNY) {
   var dom = email.split('@')[1] || '';
   function hard(re, label) { if (re.test(t)) why.push(label); }
   hard(/new\s*york\s*savings/i, 'New York Savings');
+  // QCD lead block 2026-12-10 addon: investor-backing, award, receptionist, traffic and influencer pitches.
+  hard(/\b(my|our) (uncle|dad|father|brother|cousin|family|group|fund|firm|investors?) (privately |quietly )?(backs|funds|invests in)\b|\bno equity\b|\b(backs|funds) ([a-z]+ ){0,2}(contractors|builders|companies|businesses|owners)\b/i, 'investor backing pitch');
+  hard(/\b(business|excellence|community|trusted [a-z]+|best of [a-z ]+) awards?\b[\s\S]{0,300}\b(nominat\w*|apply|candidate)\b|\bcandidate for the [a-z ]*awards?\b|\b(referred|nominated) (you|[a-z ]+) (as a candidate|for (an|the) award)\b/i, 'award nomination pitch');
+  hard(/\breceptionist\b[\s\S]{0,200}\b(24\/7|every call|missed calls?|handle (all|every))\b|\b(24\/7|works? 24 ?hours)\b[\s\S]{0,120}\breceptionist\b|\b(asking|ask) (for )?your permission to send\b/i, 'receptionist pitch');
+  hard(/\b(drive|send|bring) (targeted|real|qualified|high-intent) (visitors|traffic)\b|\btargeted (visitors|traffic) (straight )?to your (website|site)\b|\bcampaign can go live\b/i, 'traffic pitch');
+  hard(/\b\d+(\.\d+)? ?(million|m|k) (combined )?followers\b|\b(views|followers) per video\b|\baverage [\d.]+ ?(million|m|k) views\b/i, 'influencer pitch');
   if (/family office/i.test(t) && /\b(backing|backs|backed|invest(s|ed|ing|or|ors)\b|invest in|acquir\w*|interested in (your|backing))/i.test(t)) why.push('family office investor pitch');
   if (/(who'?s|who is) the (right|best) person to (talk|speak) (to|with)/i.test(t) && /\b(backing (?!up|onto|into|out|off|down)\w|backs (?!up|onto|into|out|off|to)\w|investors?\b|investing in|family office|private group|synergy|acquir(e|ing|ition)\b|partnership)/i.test(t)) why.push('right-person + investor wording');
   hard(/\bbacking (of )?(businesses|companies|you guys|your (business|company|team)|[a-z]+( [a-z]+)? (builders|contractors|services|companies|businesses))\b|\b(my|our) family office backs\b/i, 'backing-businesses wording');
