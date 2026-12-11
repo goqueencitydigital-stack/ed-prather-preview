@@ -17,6 +17,12 @@ function qcdNysCheck(d, homeNY) {
   hard(/\breceptionist\b[\s\S]{0,200}\b(24\/7|every call|missed calls?|handle (all|every))\b|\b(24\/7|works? 24 ?hours)\b[\s\S]{0,120}\breceptionist\b|\b(asking|ask) (for )?your permission to send\b/i, 'receptionist pitch');
   hard(/\b(drive|send|bring) (targeted|real|qualified|high-intent) (visitors|traffic)\b|\btargeted (visitors|traffic) (straight )?to your (website|site)\b|\bcampaign can go live\b/i, 'traffic pitch');
   hard(/\b\d+(\.\d+)? ?(million|m|k) (combined )?followers\b|\b(views|followers) per video\b|\baverage [\d.]+ ?(million|m|k) views\b/i, 'influencer pitch');
+  // QCD lead block 2026-12-11 addon: investment-bank exit, SEO audit, permit-data vendor, email-me template and bot-email pitches.
+  hard(/\binvestment bank\b|\bdeal origination\b|\bnavigate (an? )?(exits?|sale)\b|\bcapital raises?\b|\b\$?\d+m? to \$?\d+m ebitda\b|\bebitda range\b/i, 'investment-bank exit pitch');
+  hard(/\bnot ranking (well|on google|high)\b[\s\S]{0,250}\b(seo|audit|pricing)\b|\b(send|share) you a (short|quick|free) (seo )?audit\b|\bmy pricing list\b/i, 'SEO audit pitch');
+  hard(/\bpermits?\b[\s\S]{0,300}\bhomeowner contact (details|info)\b|\bflat monthly fee\b[\s\S]{0,120}\bno (long-term )?contract\b/i, 'permit-data vendor pitch');
+  hard(/\bi'?m interested in your [a-z &-]{2,40} services?\.? please feel free to reach me (via|by) email\b/i, 'email-me template spam');
+  if (/^[a-z]+\d{2,4}_[a-z]+_(19|20)\d{2}@/i.test(email) || /(^|[@.])mailchuwee\.com$/i.test(dom)) why.push('bot email pattern');
   if (/family office/i.test(t) && /\b(backing|backs|backed|invest(s|ed|ing|or|ors)\b|invest in|acquir\w*|interested in (your|backing))/i.test(t)) why.push('family office investor pitch');
   if (/(who'?s|who is) the (right|best) person to (talk|speak) (to|with)/i.test(t) && /\b(backing (?!up|onto|into|out|off|down)\w|backs (?!up|onto|into|out|off|to)\w|investors?\b|investing in|family office|private group|synergy|acquir(e|ing|ition)\b|partnership)/i.test(t)) why.push('right-person + investor wording');
   hard(/\bbacking (of )?(businesses|companies|you guys|your (business|company|team)|[a-z]+( [a-z]+)? (builders|contractors|services|companies|businesses))\b|\b(my|our) family office backs\b/i, 'backing-businesses wording');
