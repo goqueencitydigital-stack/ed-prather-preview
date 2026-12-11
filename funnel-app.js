@@ -38,6 +38,9 @@ function qcdNysCheck(d, homeNY) {
   if (QCD_NYS_DOMAINS.test(dom)) why.push('known pitch email domain ' + dom);
   var ph = String((d && (d.phone || d.b_phone || d.Phone)) || '').replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
   if (QCD_NYS_PHONES.test(ph)) why.push('known pitch phone ' + ph);
+  // QCD lead block 2026-12-11d addon: AI call-answering trial pitches ("try it on real calls", AutoMaxRevenue "Martin Knox").
+  hard(/\b(try|test) (it|one|this|them) (out )?on (real|live|actual) (phone )?(calls|callers)\b|\bhow it handles (a |your |real |each )?(caller|calls?)\b|\b(ai|voice|virtual) (phone |call )?(agent|assistant|answering service)\b[\s\S]{0,200}\b(calls?|callers?)\b[\s\S]{0,200}\b(try|trial|set (one|it) up|keep it)\b/i, 'AI call-answering trial pitch');
+  if (/(^|[@.])automaxrevenue\.[a-z]+$/i.test(dom) || /\bautomax ?revenue\b/i.test(t) || /\(?478\)?[\s.-]?606[\s.-]?2782\b/.test(t)) why.push('known pitch sender (AutoMaxRevenue)');
   if (why.length) return { block: true, hard: true, why: why };
   function add(n, re, label) { if (re.test(t)) { pts += n; why.push(label + ' +' + n); } }
   if (!ag) {
