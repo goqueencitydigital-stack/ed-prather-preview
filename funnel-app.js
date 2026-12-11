@@ -22,6 +22,9 @@ function qcdNysCheck(d, homeNY) {
   hard(/\bnot ranking (well|on google|high)\b[\s\S]{0,250}\b(seo|audit|pricing)\b|\b(send|share) you a (short|quick|free) (seo )?audit\b|\bmy pricing list\b/i, 'SEO audit pitch');
   hard(/\bpermits?\b[\s\S]{0,300}\bhomeowner contact (details|info)\b|\bflat monthly fee\b[\s\S]{0,120}\bno (long-term )?contract\b/i, 'permit-data vendor pitch');
   hard(/\bi'?m interested in your [a-z &-]{2,40} services?\.? please feel free to reach me (via|by) email\b/i, 'email-me template spam');
+  // QCD lead block 2026-12-11b addon: AI lead-agent / SaaS software pitches (zenvobird "Gabby Collins").
+  hard(/\bai (lead|sales|outreach) agents?\b|\bsmart (pitch|email)\b[\s\S]{0,200}\b(prospects?|pitches)\b|\bemail prospects\b|\b(plans|pricing) (from|starts? at|starting at) \$?\d+(\.\d\d)? ?(\/|per |a )(mo|month)\b[\s\S]{0,300}\b(free (for )?\d+ days|free trial|try (it )?free)\b|\b(try (it )?free for|free for) \d+ days\b[\s\S]{0,300}\bplans? (from|start)/i, 'AI lead-agent / software pitch');
+  if (/(^|[@.])zenvobird(team)?\.com$/i.test(dom) || /^admin\d{5,}@/i.test(email)) why.push('bot email pattern');
   if (/^[a-z]+\d{2,4}_[a-z]+_(19|20)\d{2}@/i.test(email) || /(^|[@.])mailchuwee\.com$/i.test(dom)) why.push('bot email pattern');
   if (/family office/i.test(t) && /\b(backing|backs|backed|invest(s|ed|ing|or|ors)\b|invest in|acquir\w*|interested in (your|backing))/i.test(t)) why.push('family office investor pitch');
   if (/(who'?s|who is) the (right|best) person to (talk|speak) (to|with)/i.test(t) && /\b(backing (?!up|onto|into|out|off|down)\w|backs (?!up|onto|into|out|off|to)\w|investors?\b|investing in|family office|private group|synergy|acquir(e|ing|ition)\b|partnership)/i.test(t)) why.push('right-person + investor wording');
