@@ -120,6 +120,21 @@
       "permanent": false
     },
     {
+      "source": "/property-search",
+      "destination": "/denver-and-lakewood-homes-for-sale-search-guide/",
+      "statusCode": 301
+    },
+    {
+      "source": "/property-search/",
+      "destination": "/denver-and-lakewood-homes-for-sale-search-guide/",
+      "statusCode": 301
+    },
+    {
+      "source": "/property-search/:path*",
+      "destination": "/denver-and-lakewood-homes-for-sale-search-guide/",
+      "statusCode": 301
+    },
+    {
       "source": "/luxury",
       "destination": "/home-styles/luxury/",
       "statusCode": 301
