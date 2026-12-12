@@ -130,7 +130,7 @@
       "statusCode": 301
     },
     {
-      "source": "/property-search/:path*",
+      "source": "/property-search/:path(.*)",
       "destination": "/denver-and-lakewood-homes-for-sale-search-guide/",
       "statusCode": 301
     },
