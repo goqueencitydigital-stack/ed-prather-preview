@@ -3,8 +3,14 @@
   "outputDirectory": "dist",
   "trailingSlash": true,
   "rewrites": [
-    { "source": "/client/media/:id.webp", "destination": "https://ed-prather-form-api.vercel.app/api/workspace?media=:id" },
-    { "source": "/client/api/portal/", "destination": "https://ed-prather-form-api.vercel.app/api/workspace" }
+    {
+      "source": "/client/media/:id.webp",
+      "destination": "https://ed-prather-form-api.vercel.app/api/workspace?media=:id"
+    },
+    {
+      "source": "/client/api/portal/",
+      "destination": "https://ed-prather-form-api.vercel.app/api/workspace"
+    }
   ],
   "headers": [
     {
@@ -112,6 +118,216 @@
       ],
       "destination": "/robots-preview.txt",
       "permanent": false
+    },
+    {
+      "source": "/luxury",
+      "destination": "/home-styles/luxury/",
+      "statusCode": 301
+    },
+    {
+      "source": "/luxury/",
+      "destination": "/home-styles/luxury/",
+      "statusCode": 301
+    },
+    {
+      "source": "/luxury/index.html",
+      "destination": "/home-styles/luxury/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ranch",
+      "destination": "/home-styles/ranch/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ranch/",
+      "destination": "/home-styles/ranch/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ranch/index.html",
+      "destination": "/home-styles/ranch/",
+      "statusCode": 301
+    },
+    {
+      "source": "/historic",
+      "destination": "/home-styles/historic/",
+      "statusCode": 301
+    },
+    {
+      "source": "/historic/",
+      "destination": "/home-styles/historic/",
+      "statusCode": 301
+    },
+    {
+      "source": "/historic/index.html",
+      "destination": "/home-styles/historic/",
+      "statusCode": 301
+    },
+    {
+      "source": "/townhome",
+      "destination": "/home-styles/townhome/",
+      "statusCode": 301
+    },
+    {
+      "source": "/townhome/",
+      "destination": "/home-styles/townhome/",
+      "statusCode": 301
+    },
+    {
+      "source": "/townhome/index.html",
+      "destination": "/home-styles/townhome/",
+      "statusCode": 301
+    },
+    {
+      "source": "/mid-century",
+      "destination": "/home-styles/mid-century/",
+      "statusCode": 301
+    },
+    {
+      "source": "/mid-century/",
+      "destination": "/home-styles/mid-century/",
+      "statusCode": 301
+    },
+    {
+      "source": "/mid-century/index.html",
+      "destination": "/home-styles/mid-century/",
+      "statusCode": 301
+    },
+    {
+      "source": "/profile/kevin-crook",
+      "destination": "/agents/profile/kevin-crook/",
+      "statusCode": 301
+    },
+    {
+      "source": "/profile/kevin-crook/",
+      "destination": "/agents/profile/kevin-crook/",
+      "statusCode": 301
+    },
+    {
+      "source": "/profile/kevin-crook/index.html",
+      "destination": "/agents/profile/kevin-crook/",
+      "statusCode": 301
+    },
+    {
+      "source": "/profile/ryan-diller",
+      "destination": "/agents/profile/ryan-diller/",
+      "statusCode": 301
+    },
+    {
+      "source": "/profile/ryan-diller/",
+      "destination": "/agents/profile/ryan-diller/",
+      "statusCode": 301
+    },
+    {
+      "source": "/profile/ryan-diller/index.html",
+      "destination": "/agents/profile/ryan-diller/",
+      "statusCode": 301
+    },
+    {
+      "source": "/profile/tobias-trujillo",
+      "destination": "/agents/profile/tobias-trujillo/",
+      "statusCode": 301
+    },
+    {
+      "source": "/profile/tobias-trujillo/",
+      "destination": "/agents/profile/tobias-trujillo/",
+      "statusCode": 301
+    },
+    {
+      "source": "/profile/tobias-trujillo/index.html",
+      "destination": "/agents/profile/tobias-trujillo/",
+      "statusCode": 301
+    },
+    {
+      "source": "/agents/ryan-diller",
+      "destination": "/agents/profile/ryan-diller/",
+      "statusCode": 301
+    },
+    {
+      "source": "/agents/ryan-diller/",
+      "destination": "/agents/profile/ryan-diller/",
+      "statusCode": 301
+    },
+    {
+      "source": "/agents/ryan-diller/index.html",
+      "destination": "/agents/profile/ryan-diller/",
+      "statusCode": 301
+    },
+    {
+      "source": "/agents/spencer-bruce",
+      "destination": "/agents/",
+      "statusCode": 301
+    },
+    {
+      "source": "/agents/spencer-bruce/",
+      "destination": "/agents/",
+      "statusCode": 301
+    },
+    {
+      "source": "/agents/spencer-bruce/index.html",
+      "destination": "/agents/",
+      "statusCode": 301
+    },
+    {
+      "source": "/listing-preparation",
+      "destination": "/sell/listing-preparation/",
+      "statusCode": 301
+    },
+    {
+      "source": "/listing-preparation/",
+      "destination": "/sell/listing-preparation/",
+      "statusCode": 301
+    },
+    {
+      "source": "/listing-preparation/index.html",
+      "destination": "/sell/listing-preparation/",
+      "statusCode": 301
+    },
+    {
+      "source": "/marketing",
+      "destination": "/sell/marketing/",
+      "statusCode": 301
+    },
+    {
+      "source": "/marketing/",
+      "destination": "/sell/marketing/",
+      "statusCode": 301
+    },
+    {
+      "source": "/marketing/index.html",
+      "destination": "/sell/marketing/",
+      "statusCode": 301
+    },
+    {
+      "source": "/consultation",
+      "destination": "/sell/consultation/",
+      "statusCode": 301
+    },
+    {
+      "source": "/consultation/",
+      "destination": "/sell/consultation/",
+      "statusCode": 301
+    },
+    {
+      "source": "/consultation/index.html",
+      "destination": "/sell/consultation/",
+      "statusCode": 301
+    },
+    {
+      "source": "/home",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/home/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/home/index.html",
+      "destination": "/",
+      "statusCode": 301
     },
     {
       "source": "/assets/logo.webp",
