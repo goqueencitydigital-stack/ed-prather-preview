@@ -30,6 +30,8 @@ function qcdNysCheck(d, homeNY) {
   // QCD lead block 2026-12-12 addon: AI call-answering / voice-agent trial pitches ("Martin Knox" AutoMaxRevenue).
   hard(/\b(try|test|hear) it on (your )?(real|live) calls\b|\bhow it handles (a |your )?(callers?|calls)\b|\b(ai|virtual) (voice |phone )?(agent|assistant|receptionist|answering)\b[\s\S]{0,200}\b(calls?|callers?)\b[\s\S]{0,200}\b(try|trial|demo|set (one|it) up|keep it)\b|\bset (one|it) up for [\s\S]{0,60}\bso you can (try|test|hear)\b/i, 'AI call-answering pitch');
   if (/(^|[@.])automaxrevenue\.com$/i.test(dom)) why.push('pitch vendor domain');
+  // QCD lead block 2026-12-13 addon: virtual-assistant staffing vendor (toptalentvas "Megan Beltran", empty-message fake estimate).
+  if (/(^|[@.])([a-z0-9-]*talentvas?|[a-z0-9-]*virtualassistants?|[a-z0-9-]*vastaffing)\.(com|net|co|io)$/i.test(dom)) why.push('VA staffing vendor domain');
   if (/(^|[@.])zenvobird(team)?\.com$/i.test(dom) || /^admin\d{5,}@/i.test(email)) why.push('bot email pattern');
   if (/^[a-z]+\d{2,4}_[a-z]+_(19|20)\d{2}@/i.test(email) || /(^|[@.])mailchuwee\.com$/i.test(dom)) why.push('bot email pattern');
   if (/family office/i.test(t) && /\b(backing|backs|backed|invest(s|ed|ing|or|ors)\b|invest in|acquir\w*|interested in (your|backing))/i.test(t)) why.push('family office investor pitch');
