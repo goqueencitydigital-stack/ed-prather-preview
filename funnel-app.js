@@ -32,6 +32,8 @@ function qcdNysCheck(d, homeNY) {
   if (/(^|[@.])automaxrevenue\.com$/i.test(dom)) why.push('pitch vendor domain');
   // QCD lead block 2026-12-13 addon: virtual-assistant staffing vendor (toptalentvas "Megan Beltran", empty-message fake estimate).
   if (/(^|[@.])([a-z0-9-]*talentvas?|[a-z0-9-]*virtualassistants?|[a-z0-9-]*vastaffing)\.(com|net|co|io)$/i.test(dom)) why.push('VA staffing vendor domain');
+  // QCD lead block 2026-12-14 addon: known fake estimate contact (Lane's "Ilezabeth Thi", Wyoming ZIP 82801, empty notes).
+  if (/^davidwilson9936@gmail\.com$/i.test(email) || /^3072076448$/.test(String((d && (d.phone || d.b_phone || d.Phone)) || '').replace(/\D/g, '').replace(/^1(?=\d{10}$)/, ''))) why.push('known fake-lead contact');
   if (/(^|[@.])zenvobird(team)?\.com$/i.test(dom) || /^admin\d{5,}@/i.test(email)) why.push('bot email pattern');
   if (/^[a-z]+\d{2,4}_[a-z]+_(19|20)\d{2}@/i.test(email) || /(^|[@.])mailchuwee\.com$/i.test(dom)) why.push('bot email pattern');
   if (/family office/i.test(t) && /\b(backing|backs|backed|invest(s|ed|ing|or|ors)\b|invest in|acquir\w*|interested in (your|backing))/i.test(t)) why.push('family office investor pitch');
