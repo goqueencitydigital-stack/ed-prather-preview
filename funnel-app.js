@@ -1,4 +1,4 @@
-// QCD lead block 2026-12-03b: B2B pitch spam ("New York Savings" investors, partnership, vendor pitches).
+// QCD lead block 2026-12-14a (+ AI-search ranking, lead-finding tool, permit-list pitches). Was 2026-12-03b: B2B pitch spam ("New York Savings" investors, partnership, vendor pitches).
 // Hard rules block on their own; softer signals add points (block at 5); homeowner/job details subtract.
 var QCD_NYS_DOMAINS = /(^|[@.])((trurohouse|randswann|yonkersregistry|ownersidedesk|bluffgreen|wacoforum|lakelodge|omahadesk)\.co|archtri\.com)$/i;
 var QCD_NYS_PHONES = /^(3152381720|5182018296|9144911497|5856651001|6313256351|6313150295|7272737699)$/;
@@ -48,6 +48,15 @@ function qcdNysCheck(d, homeNY) {
   // QCD lead block 2026-12-11d addon: AI call-answering trial pitches ("try it on real calls", AutoMaxRevenue "Martin Knox").
   hard(/\b(try|test) (it|one|this|them) (out )?on (real|live|actual) (phone )?(calls|callers)\b|\bhow it handles (a |your |real |each )?(caller|calls?)\b|\b(ai|voice|virtual) (phone |call )?(agent|assistant|answering service)\b[\s\S]{0,200}\b(calls?|callers?)\b[\s\S]{0,200}\b(try|trial|set (one|it) up|keep it)\b/i, 'AI call-answering trial pitch');
   if (/(^|[@.])automaxrevenue\.[a-z]+$/i.test(dom) || /\bautomax ?revenue\b/i.test(t) || /\(?478\)?[\s.-]?606[\s.-]?2782\b/.test(t)) why.push('known pitch sender (AutoMaxRevenue)');
+  hard(/\bzenvobird\b|\bjobasky\b|\bgetfamous\.io\b/i, 'known pitch company');
+  if (/\b(monitor|monitors|monitoring|track|tracks|tracking|scan|scans|watch|watches)\b[^.]{0,80}\b(websites|forums|communities|online pages|links|social media|reddit|facebook groups)\b/i.test(t) && /\b(customers|leads|opportunit\w+|job openings|people requesting|competitors)\b/i.test(t)) why.push('lead-finding tool pitch');
+  hard(/\bscreenshot proof\b|\bmonitor up to \d+ (links|sites|keywords)\b|\byou post the links\b|\bwe watch them\b/i, 'lead-finding tool pitch');
+  if (/\bpermits?\b/i.test(t) && /\bhomeowner (contact|names?|info|details|phone)|\bcontact details\b|\bproperty addresses\b|\bestimated (project )?budgets?\b|\bflat monthly fee\b|\bfree sample\b|\b(update|send) (our|the|these) lists?\b|\bas (they're|they are) filed\b|\bpick (those|these|them) (permits )?up\b/i.test(t)) why.push('permit-data leads pitch');
+  hard(/\b(new|fresh|daily|weekly) (homeowner|permit|property|homebuyer|new[- ]mover) (lists?|data|leads)\b|\bhomeowner (lists?|data) (for|in) /i, 'homeowner-list pitch');
+  // AI-search ranking pitches (2026-12-14): "we help businesses rank on ChatGPT, Claude, Perplexity..."
+  var qcdAi = /\b(rank|ranks|ranking|show up|showing up|visible|visibility|recommended|recommends|appear|appears|cited|mentioned)\b[^.?!]{0,80}\b(ai search|ai answers|ai assistants?|ai tools|ai results|chat ?gpt|claude|copilot|perplexity|gemini|llms?|ai overviews?)\b|\b(ai search|ai answers|chat ?gpt|llms?|ai overviews?)\b[^.?!]{0,60}\b(rank|ranks|ranking|visibility|recommend\w*|optimi[sz]\w*)\b|\bgenerative engine optimi[sz]ation\b|\b(ai|llm|chatgpt) seo\b|\bask ai about your\b/i.test(t);
+  var qcdSell = /\bwe help\b|\bfree (ai )?(analysis|audit|report|scan|check|assessment|visibility)\b|\bour (agency|team|platform|tool|software)\b|\bbusinesses\b|\bfounder\b|\bceo\b|\bdo you know how you rank\b|\byour (services|business|company) in your area\b/i.test(t);
+  if (qcdAi && qcdSell && !ag) why.push('AI-search ranking pitch');
   if (why.length) return { block: true, hard: true, why: why };
   function add(n, re, label) { if (re.test(t)) { pts += n; why.push(label + ' +' + n); } }
   if (!ag) {
@@ -70,6 +79,17 @@ function qcdNysCheck(d, homeNY) {
   add(2, /\b(i|we)('ve| have)? (noticed|came across|come across|found|been following) (the work )?your (company|business|website|work)\b|\bthe work your (company|business|team) is doing\b/i, 'noticed-your-business opener');
   add(2, /\b(partnership|collaborat\w+|referral partner|mutually beneficial)\b/i, 'partnership wording');
   add(1, /\bwould you be open to\b/i, 'open-to ask');
+  if (qcdAi && qcdSell && ag) { pts += 4; why.push('AI-search ranking pitch +4'); }
+  add(2, /\bwhat if you could\b|\bimagine (if you could|getting)\b|\bstart here:?\s*https?:/i, 'cold-sales opener');
+  add(3, /\b(find|discover|get) (new |more )?(customers|clients|leads|opportunities) (without|automatically|on autopilot)\b|\bpeople requesting your services\b/i, 'customer-finding pitch');
+  add(3, /\bflat monthly fee\b|\bno long[- ]term contract\b/i, 'subscription sales pitch');
+  add(2, /\bfree sample\b|\bwould you like to see (a sample|the list)\b|\bwant me to send (you )?(a|the) (sample|list)\b/i, 'sample offer');
+  add(3, /\bfree (ai |seo |website |visibility )?(analysis|audit|report|scan)\b/i, 'free audit offer');
+  add(3, /\b(ceo|founder|co-?founder)\s+(and|&)\s+(ceo|founder|co-?founder)\b|\b(ceo|founder|co-?founder) of [a-z]/i, 'founder/ceo signature');
+  add(2, /^\s*(hey|hi|hello)( there)?,? [^\n,]{3,90}\s[|\u2013\u2014-]\s[^\n,]{3,90},/i, 'greets the business listing name');
+  (function () { var ls = (t.match(/https?:\/\/[^\s"'<>]+|\bwww\.[^\s"'<>]+|\b[a-z0-9-]+\.(io|ai|co|app)\b/gi) || []).filter(function (u) { return !/google\.[a-z.]+\/maps|maps\.app\.goo\.gl|goo\.gl\/maps|photos\.app\.goo\.gl|photos\.google\.com|drive\.google\.com|icloud\.com|dropbox\.com/i.test(u); }); if (ls.length) { pts += 2; why.push('outside link in message +2'); } })();
+  if (/^(admin|info|sales|support|contact|hello|team|marketing|outreach)\d{3,}@/i.test(email)) { pts += 2; why.push('numbered role email +2'); }
+  (function () { var p = String((d && (d.phone || d.b_phone || d.Phone)) || '').replace(/\D/g, '').replace(/^1(?=\d{10}$)/, ''); if (/^\d{3}55501\d\d$/.test(p)) { pts += 3; why.push('fictional 555-01xx phone +3'); } })();
   add(3, /\b(ceo|founder|co-founder|head|director|manager|president|vp|partner)\b[^\n]{0,40}\b(llc|inc|ltd|agency|corp)\b/i, 'company job-title signature');
   if (!homeNY && /\b10001\b/.test(String((d && (d.zip || d.zipcode || d.postal || d.postal_code || d.address || d.project_location || d.city || d.location)) || ''))) { pts += 3; why.push('ZIP 10001 outside service area +3'); }
   if (/^team\.[a-z0-9-]+\.co$/i.test(dom)) { pts += 1; why.push('team.*.co sending domain +1'); }
