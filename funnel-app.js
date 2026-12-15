@@ -34,6 +34,16 @@ function qcdNysCheck(d, homeNY) {
   if (/(^|[@.])([a-z0-9-]*talentvas?|[a-z0-9-]*virtualassistants?|[a-z0-9-]*vastaffing)\.(com|net|co|io)$/i.test(dom)) why.push('VA staffing vendor domain');
   // QCD lead block 2026-12-14 addon: known fake estimate contact (Lane's "Ilezabeth Thi", Wyoming ZIP 82801, empty notes).
   if (/^davidwilson9936@gmail\.com$/i.test(email) || /^3072076448$/.test(String((d && (d.phone || d.b_phone || d.Phone)) || '').replace(/\D/g, '').replace(/^1(?=\d{10}$)/, ''))) why.push('known fake-lead contact');
+  // QCD lead block 2026-12-15 addon: top-3 ranking guarantee, ad-mockup, franchise, 3D rendering, estimating-service, contractor-sourcing and folder-review scams.
+  hard(/\bnot showing up in the top (3|three|10)\b|\btop (3|three) google results within \d+ days\b|\bcan i send (you )?a \d+[- ]minute video\b/i, 'ranking guarantee pitch');
+  hard(/\b(i'?ve|i have|we'?ve|we have) (drafted|made|created|designed|mocked up) (a|an|you a) (facebook|meta|instagram|google|tiktok)? ?ads?\b[\s\S]{0,120}\b(send|share)\b|\btake on a few more jobs\b/i, 'ad mockup pitch');
+  hard(/\bi'?m interested in your services\.? please feel free to reach me (via|at|by)\b/i, 'email-me template spam');
+  hard(/\bfranchis(ed|ing)\b[\s\S]{0,200}\b(brands?|concepts?|growth opportunity)\b|\bwhether franchising\b/i, 'franchise pitch');
+  hard(/\b3d renderings? of homes\b|\bthe first one'?s on me\b/i, '3D rendering pitch');
+  hard(/\b(shark )?estimation\b[\s\S]{0,200}\b(construction companies|estimating)\b|\bsupport construction companies with\b|\bshare the plans with us and we will\b/i, 'estimating service pitch');
+  hard(/\bsourcing (qualified )?contractors\b|\bdetailed project overview covering\b/i, 'contractor-sourcing scam');
+  hard(/\bi have a folder containing (our )?(design concepts|sketches|plans)\b|\breview the materials and provide a preliminary quote\b/i, 'folder-review scam');
+  if (/(^|[@.])(vasdirect|anfluencemarketing|calderbrooksystems|franchisecreator|rforge3d|realityforge3d|realityforgerenders)\.(com|net|co|io|pro)$/i.test(dom) || /sharkestimation/i.test(email)) why.push('pitch vendor domain');
   if (/(^|[@.])zenvobird(team)?\.com$/i.test(dom) || /^admin\d{5,}@/i.test(email)) why.push('bot email pattern');
   if (/^[a-z]+\d{2,4}_[a-z]+_(19|20)\d{2}@/i.test(email) || /(^|[@.])mailchuwee\.com$/i.test(dom)) why.push('bot email pattern');
   if (/family office/i.test(t) && /\b(backing|backs|backed|invest(s|ed|ing|or|ors)\b|invest in|acquir\w*|interested in (your|backing))/i.test(t)) why.push('family office investor pitch');
