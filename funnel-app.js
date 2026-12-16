@@ -44,6 +44,9 @@ function qcdNysCheck(d, homeNY) {
   hard(/\bsourcing (qualified )?contractors\b|\bdetailed project overview covering\b/i, 'contractor-sourcing scam');
   hard(/\bi have a folder containing (our )?(design concepts|sketches|plans)\b|\breview the materials and provide a preliminary quote\b/i, 'folder-review scam');
   if (/(^|[@.])(vasdirect|anfluencemarketing|calderbrooksystems|franchisecreator|rforge3d|realityforge3d|realityforgerenders)\.(com|net|co|io|pro)$/i.test(dom) || /sharkestimation/i.test(email)) why.push('pitch vendor domain');
+  // QCD lead block 2026-12-16 addon: nonprofit event-hosting solicitation (True Companions adoption events pitch to Renegade).
+  hard(/\b(host|hosting) (indoor or outdoor |indoor |outdoor )?(pet |dog |cat )?adoption events?\b|\bopportunity to host[\s\S]{0,60}\bevents? at (their|your) venues?\b/i, 'event-hosting solicitation');
+  if (/(^|[@.])truecompanions\.org$/i.test(dom)) why.push('pitch vendor domain');
   if (/(^|[@.])zenvobird(team)?\.com$/i.test(dom) || /^admin\d{5,}@/i.test(email)) why.push('bot email pattern');
   if (/^[a-z]+\d{2,4}_[a-z]+_(19|20)\d{2}@/i.test(email) || /(^|[@.])mailchuwee\.com$/i.test(dom)) why.push('bot email pattern');
   if (/family office/i.test(t) && /\b(backing|backs|backed|invest(s|ed|ing|or|ors)\b|invest in|acquir\w*|interested in (your|backing))/i.test(t)) why.push('family office investor pitch');
