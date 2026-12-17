@@ -47,6 +47,9 @@ function qcdNysCheck(d, homeNY) {
   // QCD lead block 2026-12-16 addon: nonprofit event-hosting solicitation (True Companions adoption events pitch to Renegade).
   hard(/\b(host|hosting) (indoor or outdoor |indoor |outdoor )?(pet |dog |cat )?adoption events?\b|\bopportunity to host[\s\S]{0,60}\bevents? at (their|your) venues?\b/i, 'event-hosting solicitation');
   if (/(^|[@.])truecompanions\.org$/i.test(dom)) why.push('pitch vendor domain');
+  // QCD lead block 2026-12-17 addon: bookkeeping/accounting outsourcing pitch (Foris "Josh Wilson" Sea Stars Accounting, seastars001@outlook.com).
+  hard(/\b(reliable|cost-effective|affordable|outsourced?)\b[\s\S]{0,40}\b(bookkeeping|accounting)( and (bookkeeping|accounting))? (solutions|services|support)\b|\bsee if your (business|company) is (currently )?exploring\b/i, 'bookkeeping services pitch');
+  if (/^seastars\d*@outlook\.com$/i.test(email) || /^8005611479$/.test(String((d && d.phone) || '').replace(/\D/g, '').replace(/^1(?=\d{10}$)/, ''))) why.push('known pitch contact');
   if (/(^|[@.])zenvobird(team)?\.com$/i.test(dom) || /^admin\d{5,}@/i.test(email)) why.push('bot email pattern');
   if (/^[a-z]+\d{2,4}_[a-z]+_(19|20)\d{2}@/i.test(email) || /(^|[@.])mailchuwee\.com$/i.test(dom)) why.push('bot email pattern');
   if (/family office/i.test(t) && /\b(backing|backs|backed|invest(s|ed|ing|or|ors)\b|invest in|acquir\w*|interested in (your|backing))/i.test(t)) why.push('family office investor pitch');
