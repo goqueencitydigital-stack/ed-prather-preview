@@ -50,6 +50,10 @@ function qcdNysCheck(d, homeNY) {
   // QCD lead block 2026-12-17 addon: bookkeeping/accounting outsourcing pitch (Foris "Josh Wilson" Sea Stars Accounting, seastars001@outlook.com).
   hard(/\b(reliable|cost-effective|affordable|outsourced?)\b[\s\S]{0,40}\b(bookkeeping|accounting)( and (bookkeeping|accounting))? (solutions|services|support)\b|\bsee if your (business|company) is (currently )?exploring\b/i, 'bookkeeping services pitch');
   if (/^seastars\d*@outlook\.com$/i.test(email) || /^8005611479$/.test(String((d && d.phone) || '').replace(/\D/g, '').replace(/^1(?=\d{10}$)/, ''))) why.push('known pitch contact');
+  // QCD lead block 2026-12-18 addon: restaurant growth-consultant pitch (Renegade "Peter LeSar", bookdinerock.com) + overseas big-budget campaign bait (QCD "Lena Hoffmann", onikaknitwear.com).
+  hard(/\bwe help (drive|grow|increase|boost)[\s\S]{0,30}\bsame[- ]store (income|sales|revenue)\b|\bsame[- ]store (income|sales|revenue) and unit (scale|growth)\b|\bI can send (you )?a short note on how\b[\s\S]{0,80}\bworth a look\b/i, 'restaurant growth consultant pitch');
+  hard(/\bmonthly budget (exceeding|of over|over|above|of more than|more than) [\d,.]+\s?(k\s?)?(aud|usd|eur|gbp|cad)\b|\bif you (still )?have (any )?availability,? please (send us an email|email us)\b/i, 'overseas campaign budget bait');
+  if (/(^|[@.])(bookdinerock|onikaknitwear)\.com$/i.test(dom)) why.push('known pitch contact');
   if (/(^|[@.])zenvobird(team)?\.com$/i.test(dom) || /^admin\d{5,}@/i.test(email)) why.push('bot email pattern');
   if (/^[a-z]+\d{2,4}_[a-z]+_(19|20)\d{2}@/i.test(email) || /(^|[@.])mailchuwee\.com$/i.test(dom)) why.push('bot email pattern');
   if (/family office/i.test(t) && /\b(backing|backs|backed|invest(s|ed|ing|or|ors)\b|invest in|acquir\w*|interested in (your|backing))/i.test(t)) why.push('family office investor pitch');
