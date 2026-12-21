@@ -61,6 +61,15 @@ function qcdNysCheck(d, homeNY) {
   hard(/\bwe\s+built\s+a\s+tool\s+that\s+finds\s+B2B\b|\bleaves\s+only\s+real\s+replies\b|\bstart\s+your\s+7-day\s+free\s+trial\s+at\b/i, 'outreach-tool pitch');
   hard(/\bwe\s+can\s+assist\s+with\s+administrative\s+tasks\b|\bhelp\s+business\s+owners\s+offload\s+their\s+day-to-day\s+tasks\b|\breply\s+STOP\s+to\s+opt\s+out\b/i, 'VA staffing pitch');
   if (/(^|[@.])(dealmaikers\.(app|com)|vas4hire\.com)$/i.test(dom)) why.push('known pitch contact');
+  // QCD lead block 2026-12-21b addon: domain-sale, "Dear Contractor" remodel scam, document-phishing, contractor-backing, [object Object] bot and gibberish-name bot leads.
+  hard(/\bi own [a-z0-9-]+\.(com|net|org|co|io)\b[\s\S]{0,160}\b(offering|offer it|for sale|selling|sell it)\b|\b(find|listed) it on (godaddy|afternic|sedo|dan\.com)\b|\bshould i close the loop\b/i, 'domain sale pitch');
+  hard(/\bdear contractor\b[\s\S]{0,600}\b(remodel\w*|renovat\w*|qualified|contractors?)\b|\bcontacting a select number of (qualified )?contractors\b/i, 'contractor scam template');
+  hard(/\b(i'?ve|i have|we'?ve|we have) (sent|shared) you a document\b|\bdocument setting out our requirements\b/i, 'document phishing');
+  hard(/\b(my partners and i|my partners|our group|we) back (local )?(contractors|builders|businesses|companies)\b/i, 'investor backing pitch');
+  (function () { var k, v, n = 0; for (k in (d || {})) { v = d[k]; if (typeof v === 'string' && /^\s*\[object Object\]\s*$/.test(v)) n++; } if (n) why.push('bot payload [object Object]'); })();
+  (function () { var k, v; for (k in (d || {})) { if (!/name/i.test(k)) continue; v = String(d[k] == null ? '' : d[k]).trim(); if (/^[A-Za-z]{14,}$/.test(v) && (v.match(/[A-Z]/g) || []).length >= 4 && /[a-z]/.test(v)) { why.push('gibberish name bot'); return; } } })();
+  if (/^([a-z0-9]{1,3}\.){5,}[a-z0-9]+@gmail\.com$/i.test(email)) why.push('dotted gmail bot');
+  if (/^(garrisonsakes@gmail\.com|mrlalogo@gmail\.com)$/i.test(email) || /^(5712347044|6066577765)$/.test(String((d && (d.phone || d.b_phone || d.Phone)) || '').replace(/\D/g, '').replace(/^1(?=\d{10}$)/, ''))) why.push('known pitch contact');
   if (/(^|[@.])zenvobird(team)?\.com$/i.test(dom) || /^admin\d{5,}@/i.test(email)) why.push('bot email pattern');
   if (/^[a-z]+\d{2,4}_[a-z]+_(19|20)\d{2}@/i.test(email) || /(^|[@.])mailchuwee\.com$/i.test(dom)) why.push('bot email pattern');
   if (/family office/i.test(t) && /\b(backing|backs|backed|invest(s|ed|ing|or|ors)\b|invest in|acquir\w*|interested in (your|backing))/i.test(t)) why.push('family office investor pitch');
