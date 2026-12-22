@@ -49,7 +49,10 @@
       if(gtmId){
         // Google Tag Manager loads the Analytics and Ads tags after the visitor allows analytics.
         window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js',ep_landing_page:attribution.landingPage,ep_referrer:attribution.referrer});
-        const script=document.createElement('script');script.async=true;script.dataset.edAnalytics='true';script.src='https://www.googletagmanager.com/gtm.js?id='+encodeURIComponent(gtmId);document.head.append(script);
+        const script=document.createElement('script');script.async=true;script.dataset.edAnalytics='true';script.src='https://www.googletagmanager.com/gtm.js?id='+encodeURIComponent(gtmId);
+        // Fetch the tag script once the page has loaded so it does not compete with the hero image (the dataLayer events above are queued and sent as soon as it runs).
+        const inject=()=>document.head.append(script);
+        if(document.readyState==='complete')inject();else window.addEventListener('load',()=>setTimeout(inject,0),{once:true});
       }else{
         gtag('config',ga4Id,options);
         const script=document.createElement('script');script.async=true;script.dataset.edAnalytics='true';script.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(ga4Id);document.head.append(script);

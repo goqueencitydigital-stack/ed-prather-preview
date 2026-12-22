@@ -1,0 +1,59 @@
+/* One-screen layout pass (QCD, 2026-12-22). Shared by every page; loaded after the page styles. */
+.oc-cont{margin-top:0!important;padding-top:clamp(20px,3.2vh,36px)!important}
+/* Home hero: compact so the H1 and the inquiry card / CTAs fit one screen */
+.platform-hero{min-height:0!important}
+@media (min-width:761px){.platform-hero{padding-top:12px!important;padding-bottom:12px!important}}
+@media (max-width:760px){
+ .platform-hero{padding:14px 0 18px!important}
+ .platform-hero .eyebrow{margin-bottom:10px!important}
+ .platform-hero .conversion-headline{font-size:clamp(30px,9.2vw,36px)!important;min-height:0!important;margin-bottom:12px!important}
+ .platform-hero .platform-hero-copy{margin-bottom:12px!important}
+ .platform-hero .conversion-main-actions{margin-top:14px!important;gap:10px!important}
+ .platform-hero .conversion-main-actions .btn{min-height:50px!important;padding-top:11px!important;padding-bottom:11px!important}
+}
+/* Service / page heroes */
+@media (min-width:901px){
+ .service-hero{padding-top:14px!important;padding-bottom:18px!important;align-items:start!important}
+ .service-hero h1{font-size:clamp(30px,2.7vw,40px)!important;margin:12px 0 14px!important}
+ .service-hero>div>p{font-size:17px!important;margin-bottom:14px!important}
+ .service-hero .actions{margin:14px 0 10px!important}
+ .service-hero .actions .btn{min-height:48px!important;padding-top:12px!important;padding-bottom:12px!important}
+ .service-hero figure img{max-height:420px;object-fit:cover}
+ .member-hero{padding-bottom:20px!important}
+ .member-hero .member-breadcrumb{padding:12px 0!important}
+ .member-hero .member-hero-grid{padding-top:8px!important;align-items:center}
+ .member-hero .member-portrait img{max-height:430px;width:100%;object-fit:cover;object-position:50% 20%}
+ .town-game{padding-top:28px!important;padding-bottom:28px!important}
+}
+/* Content blocks */
+@media (min-width:901px){
+ .depth-standalone>.depth-block{margin-top:28px!important;margin-bottom:28px!important}
+ .positioning-service h2{font-size:clamp(24px,2.1vw,30px)!important;margin-bottom:12px!important}
+ .positioning-example table{font-size:15px}
+}
+@media (min-width:901px) and (max-height:700px){.member-hero .member-portrait img{max-height:370px}}
+@media (max-width:760px){
+ .home-team-grid .agent-card img{max-height:300px;width:100%;object-fit:cover;object-position:50% 18%}
+ .video-section{padding-top:18px!important;padding-bottom:18px!important}
+ .video-section h2,.video-section .muted{margin-bottom:12px!important}
+ .video-section .video-layout{gap:14px!important}
+}
+/* "Keep reading" rows (copy stays on the page; the button reveals it) */
+.oc-more{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:8px 0;background:none;border:0;border-bottom:1px solid currentColor;color:inherit;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+/* Image page heroes (guides, hubs, about, conversion pages) */
+@media (min-width:901px){
+ .page-intro.has-image{padding-top:16px!important;padding-bottom:16px!important;align-items:center!important}
+ .page-intro.has-image h1{font-size:clamp(32px,2.9vw,42px)!important;margin-bottom:14px!important}
+ .page-intro.has-image .intro{font-size:17px!important}
+ .page-intro.has-image .article-byline{margin-top:12px!important}
+ .page-intro.has-image .page-image img{max-height:430px;object-fit:cover}
+}
+@media (max-width:760px){
+ .page-intro.has-image,.conversion-hero{padding-top:14px!important;padding-bottom:16px!important;gap:14px!important}
+ .page-intro.has-image h1,.conversion-hero h1{font-size:clamp(27px,8vw,31px)!important;margin-bottom:12px!important}
+ .page-intro.has-image .eyebrow,.conversion-hero .eyebrow{margin-bottom:10px!important}
+ .page-intro.has-image .page-image img,.conversion-hero .conversion-hero-photo img{max-height:170px;width:100%;object-fit:cover}
+ .agent-card img{max-height:300px;width:100%;object-fit:cover;object-position:50% 18%}
+}
+@media (min-width:901px){.areas-section{padding-bottom:24px!important}}
+@media (max-width:760px){.explore-longform{padding-top:22px!important;padding-bottom:20px!important}}
