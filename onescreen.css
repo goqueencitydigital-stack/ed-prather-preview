@@ -89,3 +89,6 @@
 @media (max-width:374px){
   form.funnel-form .selection-grid:has(>.selection-card:nth-child(5)){grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 }
+/* 12-24: slide the mobile Call Now bar off-screen while a lead form is in view */
+.mobile-conversion-cta{transition:transform .25s ease}
+nav.mobile-conversion-cta.mbar-hide{transform:translateY(110%)!important}

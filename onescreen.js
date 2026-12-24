@@ -172,3 +172,16 @@
   }
   if (document.readyState == 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();
+
+/* 12-24: hide the mobile Call Now bar while a lead form is in view (same as plasteringpools 831cd24) */
+(function () {
+  function init() {
+    var bar = document.querySelector('.mobile-conversion-cta');
+    var forms = [].filter.call(document.querySelectorAll('main form'), function (f) { return f.querySelectorAll('input:not([type=hidden]):not([type=search]),select,textarea').length >= 3; });
+    if (!bar || !forms.length || !('IntersectionObserver' in window)) return;
+    var vis = new Set();
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) vis.add(e.target); else vis.delete(e.target); }); bar.classList.toggle('mbar-hide', vis.size > 0); });
+    forms.forEach(function (f) { io.observe(f); });
+  }
+  if (document.readyState == 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
