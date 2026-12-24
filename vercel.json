@@ -1285,6 +1285,21 @@
       "permanent": true
     },
     {
+      "source": "/meet-the-team",
+      "destination": "/agents/",
+      "statusCode": 301
+    },
+    {
+      "source": "/meet-the-team/",
+      "destination": "/agents/",
+      "statusCode": 301
+    },
+    {
+      "source": "/meet-the-team/index.html",
+      "destination": "/agents/",
+      "statusCode": 301
+    },
+    {
       "source": "/index.html",
       "destination": "/",
       "permanent": true
