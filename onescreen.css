@@ -57,3 +57,35 @@
 }
 @media (min-width:901px){.areas-section{padding-bottom:24px!important}}
 @media (max-width:760px){.explore-longform{padding-top:22px!important;padding-bottom:20px!important}}
+/* 12-24: dense single-screen lead forms on phones (same fields, labels, steps and copy) */
+@media (max-width:600px){
+  form.funnel-form{padding:16px 14px}
+  form.funnel-form .funnel-progress-copy{font-size:.78rem}
+  form.funnel-form .funnel-progress{margin-bottom:10px}
+  form.funnel-form .funnel-step-title{margin:0 0 8px;font-size:1.3rem;line-height:1.2}
+  form.funnel-form .funnel-step-title+p,form.funnel-form .funnel-step-copy{margin:0 0 8px;font-size:.88rem;line-height:1.4}
+  form.funnel-form .funnel-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+  form.funnel-form .funnel-fields>*{grid-column:1/-1;margin:0;min-width:0}
+  form.funnel-form .funnel-fields>.funnel-field:has(input[type=email]),form.funnel-form .funnel-fields>.funnel-field:has(input[type=tel]),form.funnel-form .funnel-fields>.funnel-field:has(input[autocomplete=postal-code]),form.funnel-form .funnel-fields>.funnel-field:has(input[autocomplete=address-level1]){grid-column:auto}
+  form.funnel-form .funnel-question legend{margin-bottom:6px;font-size:.92rem}
+  form.funnel-form .selection-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+  form.funnel-form .selection-card{min-height:44px;padding:8px 10px;gap:8px;font-size:.86rem;line-height:1.2}
+  form.funnel-form .funnel-field label{margin-bottom:4px;font-size:.84rem}
+  form.funnel-form .funnel-field input:not([type=checkbox]):not([type=radio]),form.funnel-form .funnel-field select{min-height:44px;height:44px;padding:8px 12px;font-size:16px}
+  form.funnel-form .funnel-field textarea{min-height:0;height:64px;padding:8px 12px;font-size:16px;line-height:1.5}
+  form.funnel-form .funnel-consent{font-size:.84rem;line-height:1.4}
+  form.funnel-form .funnel-actions{margin-top:10px;padding-top:10px}
+  form.funnel-form .funnel-actions .btn{min-height:48px;padding-block:10px}
+  form.funnel-form .funnel-privacy{margin-top:8px;font-size:.76rem;line-height:1.4}
+}
+@media (max-width:600px){
+  form.funnel-form .selection-grid:has(>.selection-card:nth-child(5)){grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  form.funnel-form .selection-grid:has(>.selection-card:nth-child(5))>.selection-card{padding:6px;gap:0;font-size:.82rem;justify-content:center;text-align:center}
+  form.funnel-form .selection-grid:has(>.selection-card:nth-child(5))>.selection-card>.selection-dot{display:none}
+  form.funnel-form .selection-grid:has(>.selection-card:nth-child(5))>.selection-card:has(input:checked){border-color:#0f6b64!important;background:#e6f2f0!important;box-shadow:inset 0 0 0 1px #0f6b64!important;font-weight:700}
+  form.funnel-form .selection-grid:has(>.selection-card:nth-child(5))>.selection-card:has(input:focus-visible){outline:3px solid #0f6b64;outline-offset:2px}
+  form.funnel-form .funnel-privacy{font-size:.72rem}
+}
+@media (max-width:374px){
+  form.funnel-form .selection-grid:has(>.selection-card:nth-child(5)){grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
