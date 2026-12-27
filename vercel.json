@@ -1300,6 +1300,21 @@
       "statusCode": 301
     },
     {
+      "source": "/Follow",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/Follow/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/Follow/index.html",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
       "source": "/index.html",
       "destination": "/",
       "permanent": true
