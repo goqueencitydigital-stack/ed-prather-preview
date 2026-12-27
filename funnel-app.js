@@ -70,6 +70,14 @@ function qcdNysCheck(d, homeNY) {
   (function () { var k, v; for (k in (d || {})) { if (!/name/i.test(k)) continue; v = String(d[k] == null ? '' : d[k]).trim(); if (/^[A-Za-z]{14,}$/.test(v) && (v.match(/[A-Z]/g) || []).length >= 4 && /[a-z]/.test(v)) { why.push('gibberish name bot'); return; } } })();
   if (/^([a-z0-9]{1,3}\.){5,}[a-z0-9]+@gmail\.com$/i.test(email)) why.push('dotted gmail bot');
   if (/^(garrisonsakes@gmail\.com|mrlalogo@gmail\.com)$/i.test(email) || /^(5712347044|6066577765)$/.test(String((d && (d.phone || d.b_phone || d.Phone)) || '').replace(/\D/g, '').replace(/^1(?=\d{10}$)/, ''))) why.push('known pitch contact');
+  // QCD lead block 2026-12-27 addon: lead-vendor pitch (seoleadsxpert, from 12-24), security-guard vendor (armitus), biryani catering scam, "my dad's group backs" investor pitch, social-ads pitch (rbmarketing), property-preservation sub-sourcing (theclevercelt).
+  hard(/\b(appointments? already booked|pre-?booked appointments?)\b|\b100% exclusive leads\b|\bleads?\b[\s\S]{0,40}\bnever shared or (re)?sold\b|\bnever shared or resold\b/i, 'lead vendor pitch');
+  hard(/\bsecurity guard (company|services?|firm)\b[\s\S]{0,200}\b(needs?|coming up|hop on a call)\b|\bunarmed guards?\b[\s\S]{0,120}\bfire watch\b/i, 'security vendor pitch');
+  hard(/\b(chicken|goat|lamb|mutton|beef) biryani\b|\b\d+ (large |full |half )?trays? of [a-z ]{3,30}\b[\s\S]{0,200}\b\d+ cans? (of )?(coke|sprite|pepsi|soda)\b/i, 'catering order scam');
+  hard(/\b(my|our) (uncle|dad|father|brother|cousin|family)'?s? (group|firm|fund|company|investors?) (privately |quietly )?(backs|funds|invests in)\b/i, 'investor backing pitch');
+  hard(/\bi run (facebook|meta|instagram|google|tiktok)( and (facebook|meta|instagram|google))? ads for\b|\bnot chasing tire[- ]?kickers\b|\bone of my clients got \d+ (leads|jobs|customers)\b/i, 'ads agency pitch');
+  hard(/\b(need|looking for|seeking) a (loyal |reliable |trusted |dependable )?(local )?[a-z]+ sub(contractor)?s?\b[\s\S]{0,200}\b(preservation|work[- ]orders?|net[- ]?30)\b|\bnet[- ]?30 work[- ]order\b|\bvacant\/foreclosed\b/i, 'sub-sourcing pitch');
+  if (/(^|[@.])(seoleadsxpert\.com|armitus\.com|rbmarketing\.ca|theclevercelt\.com)$/i.test(dom) || /^swiftventures\d*@gmail\.com$/i.test(email)) why.push('known pitch contact');
   if (/(^|[@.])zenvobird(team)?\.com$/i.test(dom) || /^admin\d{5,}@/i.test(email)) why.push('bot email pattern');
   if (/^[a-z]+\d{2,4}_[a-z]+_(19|20)\d{2}@/i.test(email) || /(^|[@.])mailchuwee\.com$/i.test(dom)) why.push('bot email pattern');
   if (/family office/i.test(t) && /\b(backing|backs|backed|invest(s|ed|ing|or|ors)\b|invest in|acquir\w*|interested in (your|backing))/i.test(t)) why.push('family office investor pitch');
