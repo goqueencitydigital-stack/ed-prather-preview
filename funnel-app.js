@@ -78,6 +78,9 @@ function qcdNysCheck(d, homeNY) {
   hard(/\bi run (facebook|meta|instagram|google|tiktok)( and (facebook|meta|instagram|google))? ads for\b|\bnot chasing tire[- ]?kickers\b|\bone of my clients got \d+ (leads|jobs|customers)\b/i, 'ads agency pitch');
   hard(/\b(need|looking for|seeking) a (loyal |reliable |trusted |dependable )?(local )?[a-z]+ sub(contractor)?s?\b[\s\S]{0,200}\b(preservation|work[- ]orders?|net[- ]?30)\b|\bnet[- ]?30 work[- ]order\b|\bvacant\/foreclosed\b/i, 'sub-sourcing pitch');
   if (/(^|[@.])(seoleadsxpert\.com|armitus\.com|rbmarketing\.ca|theclevercelt\.com)$/i.test(dom) || /^swiftventures\d*@gmail\.com$/i.test(email)) why.push('known pitch contact');
+  // QCD lead block 2026-12-29 addon: contact-form outreach pitch (coldmy).
+  hard(/\byou are reading this in your own contact form\b|\b(send|deliver|push)\b[\s\S]{0,60}\bthrough the contact forms\b|\bcontact[- ]form (outreach|marketing|blasts?|campaigns?|submissions? service)\b|\bi will run \d[\d,]* (for you )?(free|for free)\b/i, 'contact-form outreach pitch');
+  if (/(^|[@.])(coldmy\.com)$/i.test(dom)) why.push('known pitch contact');
   if (/(^|[@.])zenvobird(team)?\.com$/i.test(dom) || /^admin\d{5,}@/i.test(email)) why.push('bot email pattern');
   if (/^[a-z]+\d{2,4}_[a-z]+_(19|20)\d{2}@/i.test(email) || /(^|[@.])mailchuwee\.com$/i.test(dom)) why.push('bot email pattern');
   if (/family office/i.test(t) && /\b(backing|backs|backed|invest(s|ed|ing|or|ors)\b|invest in|acquir\w*|interested in (your|backing))/i.test(t)) why.push('family office investor pitch');
